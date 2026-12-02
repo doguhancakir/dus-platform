@@ -6,6 +6,9 @@ import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import NotesCanvas from '../components/NotesCanvas'
 import Layout from '../components/Layout'
+import { BRANCHES, TEMEL_BILIMLER } from '../lib/data'
+
+const ALL_BRANCHES = [...BRANCHES, ...TEMEL_BILIMLER]
 
 const backBtnStyle = {
   fontFamily: 'Barlow, sans-serif', fontWeight: 700,
@@ -228,12 +231,8 @@ export default function NotesPage() {
   const { branchId, canvasId } = useParams()
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [branches, setBranches] = useState([])
-
-  useEffect(() => {
-    supabase.from('branches').select('id, name, icon, color').order('sort_order')
-      .then(({ data }) => setBranches(data || []))
-  }, [])
+  // Branş listesi sitedeki sabit listeden (lib/data) gelir; DB'deki branches tablosu dışarıdan güncellenemiyor
+  const branches = ALL_BRANCHES
 
   const branch = branches.find(b => b.id === parseInt(branchId))
 

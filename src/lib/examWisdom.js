@@ -25,7 +25,7 @@ export const EXAM_WISDOM = {
       { name: 'Endokrin, GİS, üriner', q: [0, 1], pct: 15 },
     ],
   },
-  104: { // Tıbbi Biyokimya
+  104: { // Biyokimya ve Genetik (Tıbbi Biyoloji ve Genetik bu branşa katıldı)
     total: 6,
     topics: [
       { name: 'KH, lipit, protein metabolizması', q: [2, 2], pct: 34 },
@@ -69,7 +69,6 @@ export const EXAM_WISDOM = {
       { name: 'Otonom ve santral sinir sistemi ilaçları', q: [0, 1], pct: 15 },
     ],
   },
-  // Not: Tıbbi Biyoloji ve Genetik (108) bilerek yok — doğrulanmış veri gelene kadar eklenmedi.
 
   // ── Klinik Bilimler ──
   2: { // Protetik Diş Tedavisi
