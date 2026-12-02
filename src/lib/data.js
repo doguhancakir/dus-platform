@@ -106,7 +106,7 @@ export const TEMEL_BILIMLER = [
   },
   {
     id: 104,
-    name: 'Tıbbi Biyokimya',
+    name: 'Biyokimya ve Genetik',
     icon: '⚗️',
     color: '#f59e0b',
     p5gradient: 'linear-gradient(135deg, #180e00 0%, #0a0a0a 100%)',
@@ -139,15 +139,6 @@ export const TEMEL_BILIMLER = [
     p5gradient: 'linear-gradient(135deg, #080f18 0%, #0a0a0a 100%)',
     gradient: 'from-teal-500/20 to-teal-600/5',
     border: 'border-teal-500/20',
-  },
-  {
-    id: 108,
-    name: 'Tıbbi Biyoloji ve Genetik',
-    icon: '🧬',
-    color: '#f97316',
-    p5gradient: 'linear-gradient(135deg, #181200 0%, #0a0a0a 100%)',
-    gradient: 'from-orange-500/20 to-orange-600/5',
-    border: 'border-orange-500/20',
   },
 ]
 
