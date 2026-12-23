@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../contexts/AuthContext'
-import { Menu, X, LogOut } from 'lucide-react'
+import { Menu, X, LogOut, KeyRound } from 'lucide-react'
 import { ExamCountdownBadge } from './ExamCountdown'
+import ChangePasswordModal from './ChangePasswordModal'
 
 export default function Layout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [pwOpen, setPwOpen] = useState(false)
   const { user, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -89,6 +91,15 @@ export default function Layout({ children }) {
                 Öğrenci
               </span>
             </div>
+            <button
+              onClick={() => setPwOpen(true)}
+              className="text-gray-600 hover:text-[#0891b2] transition-colors p-1.5"
+              title="Şifremi değiştir"
+              aria-label="Şifremi değiştir"
+              style={{ border: '1px solid #1e3555' }}
+            >
+              <KeyRound size={13} />
+            </button>
             <button
               onClick={handleLogout}
               className="text-gray-600 hover:text-[#0891b2] transition-colors p-1.5"
@@ -222,6 +233,16 @@ export default function Layout({ children }) {
                   >
                     {user.nickname.toUpperCase()}
                   </span>
+                </div>
+                <div className="flex items-center gap-2 mt-3">
+                  <button
+                    onClick={() => { setMenuOpen(false); setPwOpen(true) }}
+                    className="flex items-center gap-2 font-barlow font-bold text-[11px] tracking-[0.15em] uppercase text-gray-600 hover:text-[#0891b2] transition-colors px-3 py-2"
+                    style={{ border: '1px solid #1e3555' }}
+                  >
+                    <KeyRound size={14} />
+                    ŞİFREMİ DEĞİŞTİR
+                  </button>
                   <button
                     onClick={handleLogout}
                     className="flex items-center gap-2 font-barlow font-bold text-[11px] tracking-[0.15em] uppercase text-gray-600 hover:text-[#0891b2] transition-colors px-3 py-2"
@@ -236,6 +257,8 @@ export default function Layout({ children }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {pwOpen && <ChangePasswordModal onClose={() => setPwOpen(false)} />}
 
       {/* ── Main Content ── */}
       <main className="pt-16">
