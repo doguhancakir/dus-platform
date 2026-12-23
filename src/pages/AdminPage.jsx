@@ -764,6 +764,7 @@ function rpcErrorMessage(error) {
 }
 
 function UsersTab({ adminNickname }) {
+  const { user: currentUser, refreshPasswordSig } = useAuth()
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [adminPassword, setAdminPassword] = useState(() => {
@@ -825,6 +826,7 @@ function UsersTab({ adminNickname }) {
     })
     setResetting(false)
     if (error) { toast.error(rpcErrorMessage(error)); return }
+    if (u.id === currentUser?.id) await refreshPasswordSig() // kendi şifreni değiştirdiysen bu cihazda oturum açık kalsın
     toast.success(`${u.nickname} şifresi değişti`)
     setResetFor(null)
     setResetPw('')

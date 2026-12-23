@@ -7,7 +7,7 @@ import { useAuth } from '../contexts/AuthContext'
 
 // Her kullanıcı kendi şifresini değiştirir (mevcut şifreyle doğrulanır, change_own_password RPC)
 export default function ChangePasswordModal({ onClose }) {
-  const { user } = useAuth()
+  const { user, refreshPasswordSig } = useAuth()
   const [oldPw, setOldPw] = useState('')
   const [newPw, setNewPw] = useState('')
   const [newPw2, setNewPw2] = useState('')
@@ -33,7 +33,8 @@ export default function ChangePasswordModal({ onClose }) {
       else setErr(error.message || 'Şifre değiştirilemedi')
       return
     }
-    toast.success('Şifren değişti — bir sonraki girişte yeni şifreni kullan')
+    await refreshPasswordSig()
+    toast.success('Şifren değişti — diğer cihazlardaki oturumlar kapanacak')
     onClose()
   }
 
